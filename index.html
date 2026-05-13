@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mô phỏng Page Replacement</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-nav">
+    <a class="wordmark" href="#" aria-label="Page replacement simulator">
+      <span>PRA</span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng">
+      <a href="#input">Input</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#logic">Logic</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <p class="eyebrow">[+] page replacement algorithm</p>
+      <h1 id="algorithm-title">Mô phỏng thuật toán FIFO</h1>
+      <p class="hero-copy" id="algorithm-description">
+        Nhập chuỗi số hiệu trang và số frame, chương trình sẽ mô phỏng từng
+        bước thay thế trang theo hàng đợi FIFO và tính tổng số lần page fault.
+      </p>
+    </section>
+
+    <section class="section-block" id="input">
+      <div class="section-heading">
+        <span>[+]</span>
+        <h2>Chọn thuật toán và input</h2>
+      </div>
+
+      <div class="algorithm-tabs" role="tablist" aria-label="Thuật toán thay thế trang">
+        <button class="button-tab button-tab-active" type="button" role="tab" aria-selected="true"
+          data-algorithm="fifo">
+          [x] FIFO
+        </button>
+        <button class="button-tab" type="button" role="tab" aria-selected="false" data-algorithm="lru">
+          [ ] LRU
+        </button>
+        <button class="button-tab" type="button" role="tab" aria-selected="false" data-algorithm="secondChance">
+          [ ] Second Chance
+        </button>
+      </div>
+
+      <p class="active-algorithm" id="active-algorithm">
+        [x] Đang sử dụng: FIFO
+      </p>
+
+      <form class="control-panel" id="fifo-form">
+        <label class="field">
+          <span>Chuỗi số hiệu trang cần dùng</span>
+          <input id="page-input" type="text" value="7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1" autocomplete="off" />
+        </label>
+
+        <label class="field frame-field">
+          <span>Số frame</span>
+          <input id="frame-input" type="number" min="1" max="12" value="3" />
+        </label>
+
+        <div class="actions">
+          <button class="button-primary" type="submit">Chạy mô phỏng</button>
+          <button class="button-secondary" type="button" id="sample-button">
+            Dữ liệu mẫu
+          </button>
+        </div>
+
+        <p class="error-message" id="error-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section-block" id="simulation">
+      <div class="section-heading">
+        <span>[x]</span>
+        <h2>Kết quả mô phỏng</h2>
+      </div>
+
+      <div class="summary-grid" aria-live="polite">
+        <div class="summary-item">
+          <span>page fault</span>
+          <strong id="fault-count">0</strong>
+        </div>
+        <div class="summary-item">
+          <span>page hit</span>
+          <strong id="hit-count">0</strong>
+        </div>
+        <div class="summary-item">
+          <span>tỉ lệ fault</span>
+          <strong id="fault-rate">0%</strong>
+        </div>
+      </div>
+
+      <div class="simulation-scroll">
+        <table class="simulation-table" id="simulation-table">
+          <caption>
+            Bảng trạng thái frame sau mỗi lần tham chiếu trang
+          </caption>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" id="logic">
+      <div class="section-heading">
+        <span>[-]</span>
+        <h2 id="logic-title">Logic FIFO</h2>
+      </div>
+      <div class="logic-list" id="logic-list">
+        <p>[+] Nếu trang đã có trong frame, đánh dấu page hit.</p>
+        <p>[+] Nếu trang chưa có, tăng page fault và nạp trang vào frame trống.</p>
+        <p>[+] Khi frame đầy, thay trang có timer lớn nhất bằng trang mới.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Page Replacement Simulator</span>
+    <span>Nguyên lý hệ điều hành</span>
+  </footer>
+
+  <script src="fifo.js?v=7"></script>
+  <script src="lru.js?v=3"></script>
+  <script src="second-chance.js?v=1"></script>
+  <script src="app.js?v=7"></script>
+</body>
+
+</html>
